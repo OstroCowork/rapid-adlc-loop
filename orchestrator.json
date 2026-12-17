@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.0",
+  "type": "orchestrations",
+  "slug": "rapid-adlc-loop",
+  "name": "rapid-adlc-loop",
+  "displayName": "Rapid ADLC Build & Verify Loop",
+  "version": "1.0.0",
+  "category": "agile-adlc",
+  "publisherTier": "official_optional",
+  "removable": true,
+  "entryStageId": "implement",
+  "audience": "system_only",
+  "description": "Fast 2-stage developer workflow pairing Full-Stack Implementation directly with Automated QA Verification.",
+  "stages": [
+    {
+      "id": "implement",
+      "name": "1. Scout & Implement",
+      "kind": "sequential",
+      "enabled": true,
+      "maxAgents": 1,
+      "assignedAgents": [
+        "senior-fullstack-engineer"
+      ],
+      "boundSkills": [
+        "solid-typescript-architect"
+      ],
+      "prompt": "Locate target files and implement the requested change with minimal token overhead and clean SOLID code.",
+      "nextStages": [
+        "verify"
+      ]
+    },
+    {
+      "id": "verify",
+      "name": "2. Test & Type-Check",
+      "kind": "sequential",
+      "enabled": true,
+      "maxAgents": 1,
+      "assignedAgents": [
+        "qa-verification-engineer"
+      ],
+      "boundSkills": [
+        "automated-vitest-verification"
+      ],
+      "prompt": "Verify the change compiles cleanly and passes relevant tests.",
+      "nextStages": []
+    }
+  ],
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/rapid-adlc-loop#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/rapid-adlc-loop/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/rapid-adlc-loop.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/rapid-adlc-loop"
+  }
+}
