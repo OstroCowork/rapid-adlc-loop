@@ -11,6 +11,22 @@
   "entryStageId": "implement",
   "audience": "system_only",
   "description": "Fast 2-stage developer workflow pairing Full-Stack Implementation directly with Automated QA Verification.",
+  "routingPolicy": {
+    "defaultMaxOutputTokens": 1800,
+    "stageSummaryMaxChars": 1400,
+    "reuseSummaryHint": "Reuse verified facts from Prior Stage Output; output concise changed files and test status only.",
+    "intentRoutes": [
+      {
+        "id": "code_review",
+        "matchRegex": "\\b(review|audit|inspect|explain|summarize)\\b",
+        "excludeRegex": "\\b(implement|build|create|add|write|edit|fix|refactor|update|modify)\\b",
+        "stageIds": ["implement"],
+        "stageModeOverride": "read_only",
+        "maxOutputTokens": 900,
+        "focusDirective": "## Read-Only Review\nSkip test execution stage unless needed; inspect files once with zero edits and return concise bullets."
+      }
+    ]
+  },
   "stages": [
     {
       "id": "implement",
